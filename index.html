@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arpit Bajwa - Personal Fitness Trainer & Coach</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #f0f0f0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .discount-banner {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 2rem auto;
+            max-width: 600px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .discount-banner h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .section {
+            background: white;
+            padding: 4rem 0;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #ff6b6b;
+            transform: scale(1.08);
+        }
+
+        .pricing-card.featured::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff6b6b;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+            font-size: 1.5rem;
+        }
+
+        .download-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .download-card {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .download-btn {
+            background: white;
+            color: #333;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .download-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .transformation-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .transformation-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .transformation-card:hover {
+            transform: scale(1.02);
+        }
+
+        .before-after {
+            display: flex;
+            height: 200px;
+        }
+
+        .before, .after {
+            flex: 1;
+            background: #ddd;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .before {
+            background: linear-gradient(45deg, #ffb3ba, #ffdfba);
+        }
+
+        .after {
+            background: linear-gradient(45deg, #baffc9, #ffffba);
+        }
+
+        .transformation-info {
+            padding: 1.5rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bmi-calculator {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .calculator-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .result {
+            margin-top: 1rem;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: white;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .services-grid, .pricing-grid, .download-section, .transformation-gallery, .testimonials {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">💪 Arpit Bajwa</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#transformations">Results</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container" id="home">
+            <h1>Transform Your Body with Expert Guidance</h1>
+            <p>Certified Personal Trainer helping you achieve lasting fitness results</p>
+            
+            <div class="discount-banner">
+                <h3>🔥 Limited Time Offer - 50% OFF!</h3>
+                <p>Join now and save big on all training packages</p>
+                <div class="countdown" id="countdown">⏰ Only 2 days left!</div>
+            </div>
+            
+            <a href="#pricing" class="cta-button">Join Now - 50% OFF</a>
+            <a href="#services" class="cta-button">View Services</a>
+        </section>
+
+        <section class="section container" id="services">
+            <h2>My Training Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏋️‍♂️</div>
+                    <h3>Personal Training</h3>
+                    <p>One-on-one customized workout sessions designed specifically for your fitness goals and current level.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🥗</div>
+                    <h3>Nutrition Coaching</h3>
+                    <p>Personalized meal plans and nutrition guidance to fuel your workouts and optimize your results.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">😴</div>
+                    <h3>Sleep Optimization</h3>
+                    <p>Custom sleep plans to improve recovery, boost metabolism, and enhance overall wellness.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Progress Tracking</h3>
+                    <p>Regular assessments, body composition analysis, and detailed progress monitoring.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="pricing">
+            <h2>Training Packages</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter Package</h3>
+                    <div class="price">
+                        <span class="old-price">₹8,000</span><br>
+                        ₹4,000/month
+                    </div>
+                    <ul style="text-align: left; margin: 1rem 0;">
+                        <li>✅ 8 Personal Training Sessions</li>
+                        <li>✅ Basic Workout Plan PDF</li>
+                        <li>✅ Nutrition Guidelines</li>
+                        <li>✅ WhatsApp Support</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Choose Plan</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Complete Transformation</h3>
+                    <div class="price">
+                        <span class="old-price">₹15,000</span><br>
+                        ₹7,500/month
+                    </div>
+                    <ul style="text-align: left; margin: 1rem 0;">
+                        <li>✅ 16 Personal Training Sessions</li>
+                        <li>✅ Custom Workout Plans PDF</li>
+                        <li>✅ Personalized Diet Plan</li>
+                        <li>✅ Sleep Optimization Plan</li>
+                        <li>✅ Weekly Progress Tracking</li>
+                        <li>✅ 24/7 Support</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Most Popular</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Premium Coaching</h3>
+                    <div class="price">
+                        <span class="old-price">₹25,000</span><br>
+                        ₹12,500/month
+                    </div>
+                    <ul style="text-align: left; margin: 1rem 0;">
+                        <li>✅ Unlimited Training Sessions</li>
+                        <li>✅ Advanced Workout Plans</li>
+                        <li>✅ Complete Nutrition Coaching</li>
+                        <li>✅ Sleep & Recovery Plans</li>
+                        <li>✅ Supplement Guidance</li>
+                        <li>✅ Body Composition Analysis</li>
+                        <li>✅ VIP Support</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Go Premium</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="downloads">
+            <h2>Free Resources</h2>
+            <div class="download-section">
+                <div class="download-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Sample Workout Plans</h3>
+                    <p>Get started with these free beginner-friendly workout routines designed for home and gym.</p>
+                    <a href="#" class="download-btn" onclick="downloadPDF('workout')">Download PDF</a>
+                </div>
+                
+                <div class="download-card">
+                    <div class="service-icon">🍎</div>
+                    <h3>Nutrition Guide</h3>
+                    <p>Essential nutrition tips and meal planning guide to kickstart your healthy eating journey.</p>
+                    <a href="#" class="download-btn" onclick="downloadPDF('nutrition')">Download PDF</a>
+                </div>
+                
+                <div class="download-card">
+                    <div class="service-icon">🌙</div>
+                    <h3>Sleep Optimization</h3>
+                    <p>Improve your sleep quality with proven strategies for better recovery and performance.</p>
+                    <a href="#" class="download-btn" onclick="downloadPDF('sleep')">Download PDF</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="transformations">
+            <h2>Client Transformations</h2>
+            <div class="transformation-gallery">
+                <div class="transformation-card">
+                    <div class="before-after">
+                        <div class="before">😰</div>
+                        <div class="after">💪</div>
+                    </div>
+                    <div class="transformation-info">
+                        <h4>Rajesh K. - 6 Month Transformation</h4>
+                        <p><strong>Lost:</strong> 25kg | <strong>Gained:</strong> Confidence & Strength</p>
+                        <p>"Arpit helped me lose weight and build muscle simultaneously. Amazing results!"</p>
+                    </div>
+                </div>
+
+                <div class="transformation-card">
+                    <div class="before-after">
+                        <div class="before">😔</div>
+                        <div class="after">🔥</div>
+                    </div>
+                    <div class="transformation-info">
+                        <h4>Priya S. - 4 Month Transformation</h4>
+                        <p><strong>Lost:</strong> 18kg | <strong>Gained:</strong> Muscle Definition</p>
+                        <p>"Best investment I made for my health. Highly recommend Arpit!"</p>
+                    </div>
+                </div>
+
+                <div class="transformation-card">
+                    <div class="before-after">
+                        <div class="before">😕</div>
+                        <div class="after">💯</div>
+                    </div>
+                    <div class="transformation-info">
+                        <h4>Amit M. - 8 Month Transformation</h4>
+                        <p><strong>Lost:</strong> 30kg | <strong>Gained:</strong> New Lifestyle</p>
+                        <p>"Complete life transformation. Thank you Arpit for changing my life!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="testimonials">
+            <h2>What My Clients Say</h2>
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Arpit is an exceptional trainer! His personalized approach and constant motivation helped me achieve results I never thought possible. Lost 20kg in 5 months!"</div>
+                    <div class="testimonial-author">- Sneha Patel</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"The nutrition and sleep plans were game-changers for me. Not just physical transformation but mental clarity improved dramatically. Highly recommend!"</div>
+                    <div class="testimonial-author">- Vikram Singh</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Professional, knowledgeable, and genuinely cares about your success. The 50% discount was a steal for such quality training!"</div>
+                    <div class="testimonial-author">- Meera Sharma</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Best decision ever! Arpit's holistic approach covering workouts, diet, and sleep transformed not just my body but my entire lifestyle."</div>
+                    <div class="testimonial-author">- Rohit Gupta</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bmi-calculator container" id="calculator">
+            <h2>Free BMI Calculator</h2>
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="height">Height (cm):</label>
+                    <input type="number" id="height" placeholder="Enter your height in cm">
+                </div>
+                <div class="input-group">
+                    <label for="weight">Weight (kg):</label>
+                    <input type="number" id="weight" placeholder="Enter your weight in kg">
+                </div>
+                <button class="calculate-btn" onclick="calculateBMI()">Calculate BMI</button>
+                <div class="result" id="result"></div>
+            </div>
+        </section>
+
+        <section class="hero container" id="contact">
+            <h2 style="color: white; margin-bottom: 2rem;">Ready to Transform Your Life?</h2>
+            <div class="discount-banner">
+                <h3>🎯 Don't Miss Out - 50% OFF Ends Soon!</h3>
+                <p>Join now and start your transformation journey</p>
+                <div class="countdown">⏰ Limited Time Offer</div>
+            </div>
+            <a href="https://wa.me/919876543210?text=Hi%20Arpit,%20I%20want%20to%20join%20your%20training%20program%20with%2050%25%20discount" class="cta-button">WhatsApp Me Now</a>
+            <a href="tel:+919876543210" class="cta-button">Call Now</a>
+        </section>
+    </main>
+
+    <footer class="container">
+        <p>&copy; 2025 Arpit Bajwa - Certified Personal Trainer. Transform your life today!</p>
+        <p>📱 +91 98765 43210 | 📧 arpit.fitness@gmail.com</p>
+    </footer>
+
+    <script>
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const resultDiv = document.getElementById('result');
+
+            if (!height || !weight || height <= 0 || weight <= 0) {
+                resultDiv.innerHTML = 'Please enter valid height and weight values.';
+                resultDiv.style.display = 'block';
+                resultDiv.style.backgroundColor = '#ffebee';
+                resultDiv.style.color = '#c62828';
+                return;
+            }
+
+            const heightInMeters = height / 100;
+            const bmi = weight / (heightInMeters * heightInMeters);
+            
+            let category = '';
+            let color = '';
+            let recommendation = '';
+
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                color = '#2196f3';
+                recommendation = 'Consider a weight gain program with proper nutrition.';
+            } else if (bmi < 25) {
+                category = 'Normal weight';
+                color = '#4caf50';
+                recommendation = 'Maintain your current healthy lifestyle!';
+            } else if (bmi < 30) {
+                category = 'Overweight';
+                color = '#ff9800';
+                recommendation = 'A structured fitness program can help you reach optimal weight.';
+            } else {
+                category = 'Obese';
+                color = '#f44336';
+                recommendation = 'Consider joining my transformation program for personalized guidance.';
+            }
+
+            resultDiv.innerHTML = `
+                <div>Your BMI: <strong>${bmi.toFixed(1)}</strong></div>
+                <div>Category: <strong style="color: ${color}">${category}</strong></div>
+                <div style="margin-top: 10px; font-size: 0.9rem;">${recommendation}</div>
+            `;
+            resultDiv.style.display = 'block';
+            resultDiv.style.backgroundColor = '#f8f9fa';
+            resultDiv.style.color = '#333';
+        }
+
+        function downloadPDF(type) {
+            // Simulate PDF download
+            const pdfData = {
+                workout: {
+                    title: "Arpit Bajwa's Workout Plans",
+                    content: "Beginner Full Body Workout\n\n1. Push-ups: 3 sets x 10 reps\n2. Squats: 3 sets x 15 reps\n3. Plank: 3 sets x 30 seconds\n4. Lunges: 3 sets x 10 each leg\n5. Mountain Climbers: 3 sets x 20 reps\n\nIntermediate Strength Training\n\n1. Deadlifts: 4 sets x 8 reps\n2. Bench Press: 4 sets x 10 reps\n3. Pull-ups: 3 sets x 8 reps\n4. Overhead Press: 3 sets x 10 reps\n5. Barbell Rows: 4 sets x 10 reps\n\nContact Arpit for personalized plans!"
+                },
+                nutrition: {
+                    title: "Arpit Bajwa's Nutrition Guide",
+                    content: "Daily Nutrition Guidelines\n\nBreakfast:\n- Oats with fruits and nuts\n- Greek yogurt\n- Green tea\n\nLunch:\n- Grilled chicken/paneer\n- Brown rice/quinoa\n- Mixed vegetables\n\nSnack:\n- Protein smoothie\n- Nuts and seeds\n\nDinner:\n- Fish/tofu\n- Sweet potato\n- Salad\n\nHydration: 3-4 liters water daily\n\nContact Arpit for personalized meal plans!"
+                },
+                sleep: {
+                    title: "Arpit Bajwa's Sleep Optimization Plan",
+                    content: "Sleep Optimization Strategy\n\nSleep Schedule:\n- Bedtime: 10:30 PM\n- Wake time: 6:30 AM\n- 8 hours quality sleep\n\nPre-sleep Routine:\n- No screens 1 hour before bed\n- Light stretching or meditation\n- Herbal tea\n- Room temperature 18-20°C\n\nSleep Environment:\n- Dark, quiet room\n- Comfortable mattress\n- No electronics in bedroom\n\nSupplements (if needed):\n- Magnesium\n- Melatonin (consult doctor)\n\nContact Arpit for personalized sleep plans!"
+                }
+            };
+
+            const selectedPDF = pdfData[type];
+            const blob = new Blob([selectedPDF.content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = `${selectedPDF.title}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+
+            alert(`${selectedPDF.title} downloaded! For detailed PDFs with images and advanced plans, join my training program.`);
+        }
+
+        // Countdown timer simulation
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            const now = new Date().getTime();
+            const endTime = now + (2 * 24 * 60 * 60 * 1000); // 2 days from now
+            const timeLeft = endTime - now;
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+
+            countdownElement.textContent = `⏰ ${days}d ${hours}h ${minutes}m left!`;
+        }
+
+        // Update countdown every minute
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some interactive animations
